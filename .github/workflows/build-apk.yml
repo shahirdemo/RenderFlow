@@ -16,6 +16,7 @@ jobs:
           gradle-version: 8.11.1
       - run: |
           unzip -o RenderFlow_v2_AndroidProject.zip -d project
+          sed -i 's/com\.arthenica\.ffmpegkit/com.antonkarpenko.ffmpegkit/g' project/app/src/main/java/com/renderflow/app/MainActivity.kt
           cd project
           gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
